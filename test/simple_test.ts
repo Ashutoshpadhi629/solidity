@@ -1,17 +1,13 @@
-import { assert } from "chai";
-import { artifacts, contract } from "truffle";
+import { expect } from "chai";
+import { network } from "hardhat";
 
-const SimpleContract = artifacts.require("SimpleContract");
+const { ethers } = await network.connect();
 
-contract("SimpleContract", () => {
+describe("SimpleContract", () => {
   it("should set the number", async () => {
-    const instance = await SimpleContract.deployed();
+    const instance = await ethers.deployContract("SimpleContract");
     await instance.set(42);
     const storedNumber = await instance.number();
-    assert.equal(
-      storedNumber.toNumber(),
-      42,
-      "The number was not stored correctly"
-    );
+    expect(storedNumber).to.equal(42n, "The number was not stored correctly");
   });
 });
